@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" id="invoice-area">
+        <h1>Invoice Generator</h1>
+
+        <!-- Customer Details -->
+        <div class="customer-section">
+            <input type="text" id="invoice-no" placeholder="Invoice No">
+            <input type="date" id="invoice-date">
+            <input type="text" id="customer-name" placeholder="Customer Name">
+            <input type="text" id="address" placeholder="Address">
+            <input type="text" id="city" placeholder="City">
+        </div>
+
+        <hr>
+
+        <!-- Item Input -->
+        <div class="input-section no-print">
+            <input type="text" id="item-name" placeholder="Item Name">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <input type="number" id="price" placeholder="Price per Unit">
+            <input type="number" id="discount" placeholder="Discount %">
+            <button onclick="addItem()">Add Item</button>
+        </div>
+
+        <!-- Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Discount</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="invoice-body"></tbody>
+        </table>
+
+        <!-- Summary -->
+        <div class="summary">
+            <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+            <p>Total Discount: ₹ <span id="total-discount">0</span></p>
+            <p>Tax (18% GST): ₹ <span id="tax">0</span></p>
+            <h3>Grand Total: ₹ <span id="grand-total">0</span></h3>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group no-print">
+            <button onclick="resetInvoice()">Reset Invoice</button>
+            <button onclick="printInvoice()">Print / Save PDF</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

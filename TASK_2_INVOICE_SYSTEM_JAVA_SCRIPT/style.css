@@ -1,0 +1,474 @@
+/* =============================================
+   INVOICE GENERATOR — Dark Teal Luxe Theme
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+/* ---- Variables ---- */
+:root {
+    --bg: #0b1a1f;
+    --surface: #112228;
+    --surface2: #162c34;
+    --teal: #1de9b6;
+    --teal-dim: #0fb88e;
+    --teal-glow: rgba(29, 233, 182, 0.15);
+    --amber: #ffb347;
+    --red: #ff6b6b;
+    --ink: #e8f4f0;
+    --muted: #6a9a8f;
+    --border: #1e3a42;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Reset & Base ---- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(29, 233, 182, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(29, 233, 182, 0.04) 0%, transparent 60%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 80px;
+    color: var(--ink);
+}
+
+/* ---- Container ---- */
+.container {
+    width: 860px;
+    background: var(--surface);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 0 0 1px rgba(29, 233, 182, 0.06),
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 120px rgba(29, 233, 182, 0.04);
+    padding: 0;
+    overflow: hidden;
+    animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    z-index: 1;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---- H1 ---- */
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 46px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    padding: 36px 40px 0;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(29, 233, 182, 0.1);
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--teal);
+    margin-top: 10px;
+    border-radius: 2px;
+    box-shadow: 0 0 14px var(--teal);
+}
+
+/* ---- HR ---- */
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0 0;
+}
+
+/* ---- Customer Section ---- */
+.customer-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 24px 40px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+}
+
+/* ---- Input Section ---- */
+.input-section {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+/* ---- All Inputs ---- */
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 9px 13px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    caret-color: var(--teal);
+}
+
+input::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6) sepia(1) saturate(3) hue-rotate(120deg);
+    cursor: pointer;
+}
+
+input:focus {
+    border-color: var(--teal);
+    background: rgba(29, 233, 182, 0.04);
+    box-shadow: 0 0 0 3px rgba(29, 233, 182, 0.10);
+}
+
+/* ---- All Buttons ---- */
+button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+/* Add Item button — inside .input-section */
+.input-section button {
+    background: var(--teal);
+    color: var(--bg);
+    box-shadow: 0 0 20px rgba(29, 233, 182, 0.25);
+    flex-shrink: 0;
+}
+
+.input-section button:hover {
+    background: #25ffcc;
+    box-shadow: 0 0 32px rgba(29, 233, 182, 0.5);
+    transform: translateY(-2px);
+}
+
+.input-section button:active {
+    transform: translateY(0);
+}
+
+/* ---- Table ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+thead {
+    background: var(--bg);
+}
+
+thead tr {
+    border-bottom: 2px solid var(--teal);
+}
+
+th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 16px 16px 14px;
+    text-align: center;
+    font-weight: 500;
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+tbody tr:hover {
+    background: rgba(29, 233, 182, 0.04);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+td {
+    font-size: 13px;
+    padding: 13px 16px;
+    color: var(--ink);
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+td:first-child {
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 0.02em;
+}
+
+/* ---- Summary ---- */
+.summary {
+    text-align: right;
+    padding: 24px 40px 28px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+}
+
+.summary p {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding: 5px 0;
+}
+
+.summary p span {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink);
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+/* Total Discount (2nd p) */
+.summary p:nth-child(2) {
+    color: var(--red);
+}
+
+.summary p:nth-child(2) span {
+    color: var(--red);
+}
+
+.summary h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-shadow: 0 0 30px rgba(29, 233, 182, 0.4);
+}
+
+.summary h3 span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    color: var(--teal);
+    margin-left: 8px;
+}
+
+/* ---- Button Group ---- */
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 20px 40px 32px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+/* Reset button */
+.button-group button:first-child {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.button-group button:first-child:hover {
+    border-color: var(--red);
+    color: var(--red);
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.15);
+}
+
+/* Print / Save PDF button */
+.button-group button:last-child {
+    background: transparent;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    box-shadow: 0 0 16px rgba(29, 233, 182, 0.10);
+}
+
+.button-group button:last-child:hover {
+    background: var(--teal);
+    color: var(--bg);
+    box-shadow: 0 0 30px rgba(29, 233, 182, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--teal-dim);
+}
+
+/* =============================================
+   PRINT STYLES
+   ============================================= */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        color: black;
+    }
+
+    .container {
+        box-shadow: none;
+        border: none;
+        animation: none;
+        background: white;
+        width: 100%;
+    }
+
+    .container::before {
+        display: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    h1,
+    h1::after,
+    .summary h3 {
+        color: black;
+        text-shadow: none;
+    }
+
+    h1::after {
+        background: black;
+        box-shadow: none;
+    }
+
+    th {
+        color: black;
+    }
+
+    thead tr {
+        border-bottom: 2px solid black;
+    }
+
+    input {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: black !important;
+    }
+
+    .customer-section,
+    .summary {
+        background: #f5f5f5;
+    }
+
+    .summary p,
+    .summary p span,
+    .summary h3,
+    .summary h3 span {
+        color: black !important;
+    }
+
+    td,
+    tbody tr {
+        color: black;
+        border-color: #ddd;
+    }
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+    body {
+        padding: 16px 12px 60px;
+    }
+
+    h1 {
+        font-size: 32px;
+        padding: 24px 20px 0;
+    }
+
+    .customer-section {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .input-section {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .input-section input {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .summary {
+        padding: 20px;
+    }
+
+    .button-group {
+        padding: 16px 20px 24px;
+        flex-direction: column-reverse;
+    }
+}

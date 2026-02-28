@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" href="/public/style.css">
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 50%;
+            margin: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: green;
+            color: white;
+            border: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit User</h2>
+
+        <form method="POST" action="/edit/<%= user._id %>">
+
+            <input type="text" name="name" value="<%= user.name %>">
+            <input type="text" name="email" value="<%= user.email %>">
+            <input type="text" name="phone" value="<%= user.phone %>">
+            <input type="text" name="image" value="<%= user.image %>">
+
+            <% if(errors.length> 0) { %>
+                <ul style="color:red;">
+                    <% errors.forEach(err=> { %>
+                        <li>
+                            <%= err.msg %>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } %>
+
+                    <button type="submit">Update</button>
+        </form>
+
+        <br>
+        <a href="/">Back to List</a>
+
+    </div>
+
+</body>
+
+</html>

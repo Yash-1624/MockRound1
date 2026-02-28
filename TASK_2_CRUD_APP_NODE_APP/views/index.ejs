@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+
+<body>
+    <h2>User Management</h2>
+
+    <a href="/add" class="btn">+ Add User</a>
+
+    <form method="GET" action="/" style="margin-top:15px;">
+        <input type="text" name="search" value="<%= search %>" placeholder="Search...">
+
+        <select name="limit">
+            <option value="5" <%=limit==5 ? "selected" :"" %>>5</option>
+            <option value="10" <%=limit==10 ? "selected" :"" %>>10</option>
+            <option value="15" <%=limit==15 ? "selected" :"" %>>15</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <form method="POST" action="/multiple-delete">
+
+        <table>
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+
+            <% if(users.length> 0) { %>
+                <% users.forEach(user=> { %>
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="ids" value="<%= user._id %>">
+                        </td>
+                        <td>
+                            <%= user.name %>
+                        </td>
+                        <td>
+                            <%= user.email %>
+                        </td>
+                        <td>
+                            <%= user.phone %>
+                        </td>
+                        <td>
+                            <img src="<%= user.image %>" width="60">
+                        </td>
+                        <td>
+                            <a href="/edit/<%= user._id %>" class="edit">Edit</a>
+                            <a href="/delete/<%= user._id %>" class="delete" onclick="return confirm('Are you sure?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="6">No Records Found</td>
+                            </tr>
+                            <% } %>
+        </table>
+
+        <br>
+        <button type="submit" class="delete">Delete Selected</button>
+
+    </form>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <% for(let i=1; i<=totalPages; i++) { %>
+            <a href="/?page=<%= i %>&search=<%= search %>&limit=<%= limit %>" class="<%= page==i ? 'active':'' %>">
+                <%= i %>
+            </a>
+            <% } %>
+    </div>
+
+    </div>
+</body>
+
+</html>
